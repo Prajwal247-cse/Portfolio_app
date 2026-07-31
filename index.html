@@ -150,6 +150,37 @@
   @keyframes scrollLine { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
+  #orbit {
+    padding: 60px 48px 110px; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .orbit-wrap {
+    position: relative; width: 100%; max-width: 560px; height: 320px;
+    margin: 24px auto 0; display: flex; align-items: center; justify-content: center;
+  }
+  .orbit-core {
+    position: absolute; width: 96px; height: 96px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.82rem;
+    background: radial-gradient(circle at 30% 30%, rgba(110,231,247,0.25), rgba(167,139,250,0.12));
+    border: 1px solid rgba(110,231,247,0.35); color: var(--text);
+    box-shadow: 0 0 40px rgba(110,231,247,0.15);
+  }
+  .orbit-ring {
+    position: absolute; border: 1px dashed rgba(110,231,247,0.12); border-radius: 50%;
+  }
+  .orbit-node {
+    position: absolute; padding: 7px 14px; border-radius: 100px;
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    font-size: 0.74rem; letter-spacing: 0.02em; white-space: nowrap; cursor: none;
+    transition: color 0.25s, border-color 0.25s, transform 0.1s, box-shadow 0.25s;
+  }
+  .orbit-node.active {
+    color: var(--bg); background: var(--accent); border-color: var(--accent);
+    box-shadow: 0 0 24px rgba(110,231,247,0.4); z-index: 5;
+  }
+  .orbit-caption { color: var(--muted); font-size: 0.78rem; margin-top: 28px; max-width: 460px; }
+
   section { padding: 100px 48px; position: relative; }
   .section-label {
     font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
@@ -193,9 +224,17 @@
   .project-item:last-child { border-bottom: 1px solid var(--border); }
   .project-item:hover { padding-left: 16px; }
   .project-num { font-size: 0.72rem; color: var(--muted); padding-top: 4px; }
+  .project-title-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .project-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent3); border: 1px solid rgba(244,114,182,0.35); background: rgba(244,114,182,0.08);
+    padding: 3px 10px; border-radius: 100px;
+  }
+  .project-badge .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent3); animation: pulse 2s infinite; }
   .project-title {
     font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.15rem;
-    color: var(--text); margin-bottom: 10px; transition: color 0.2s;
+    color: var(--text); transition: color 0.2s;
   }
   .project-item:hover .project-title { color: var(--accent); }
   .project-desc { color: var(--muted); font-size: 0.83rem; line-height: 1.7; max-width: 680px; margin-bottom: 14px; }
@@ -308,6 +347,13 @@
   <div class="hero-scroll"><div class="scroll-line"></div> Scroll to explore</div>
 </section>
 
+<section id="orbit">
+  <div class="section-label" style="justify-content:center;">Powered by React</div>
+  <h2 class="section-title" style="margin-bottom:0;">Tech Orbit</h2>
+  <div id="orbit-root"></div>
+  <p class="orbit-caption">A small live React component — hover a node to lock it in place.</p>
+</section>
+
 <section id="skills">
   <div class="section-label">What I work with</div>
   <h2 class="section-title">Technical Skills</h2>
@@ -370,6 +416,42 @@
     <div class="project-item reveal">
       <div class="project-num">01</div>
       <div class="project-content">
+        <div class="project-title-row">
+          <div class="project-title">AgentEval — LLM Evaluation &amp; Observability Platform</div>
+          <span class="project-badge"><span class="dot"></span>In Progress</span>
+        </div>
+        <div class="project-desc">
+          An evaluation and observability platform for LLM applications, going beyond typical RAG/CRUD demos to give
+          visibility into agent behavior. Built with FastAPI, React, and the Gemini API, deployed locally via Docker.
+        </div>
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span>
+          <span class="tag">Gemini API</span><span class="tag">LLM Evaluation</span><span class="tag">Docker</span>
+        </div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+    <div class="project-item reveal">
+      <div class="project-num">02</div>
+      <div class="project-content">
+        <div class="project-title-row">
+          <div class="project-title">Skill Forge — Career Roadmap &amp; Skill Planner</div>
+          <span class="project-badge"><span class="dot"></span>In Progress</span>
+        </div>
+        <div class="project-desc">
+          A career-roadmap planner that maps your target role against the tech you've already learned, tells you
+          exactly where to start, and generates a complete learning plan — with quizzes built in to track readiness.
+        </div>
+        <div class="project-stack">
+          <span class="tag">Roadmap Generation</span><span class="tag">Skill Gap Analysis</span>
+          <span class="tag">Adaptive Planner</span><span class="tag">Quiz Engine</span>
+        </div>
+      </div>
+      <div class="project-arrow">↗</div>
+    </div>
+    <div class="project-item reveal">
+      <div class="project-num">03</div>
+      <div class="project-content">
         <div class="project-title">Semantic Intent-Based Context-Aware Smart Campus Navigation System</div>
         <div class="project-desc">
           An NLP-powered system that interprets natural language queries to identify user intent for campus navigation.
@@ -384,7 +466,7 @@
       <div class="project-arrow">↗</div>
     </div>
     <div class="project-item reveal">
-      <div class="project-num">02</div>
+      <div class="project-num">04</div>
       <div class="project-content">
         <div class="project-title">Speech Emotion Recognition Model</div>
         <div class="project-desc">
@@ -398,7 +480,7 @@
       <div class="project-arrow">↗</div>
     </div>
     <div class="project-item reveal">
-      <div class="project-num">03</div>
+      <div class="project-num">05</div>
       <div class="project-content">
         <div class="project-title">Steganography Tool</div>
         <div class="project-desc">
@@ -442,8 +524,8 @@
     <div class="ach-card reveal">
       <div class="ach-icon">📊</div>
       <div>
-        <div class="ach-title">CGPA 8.18 / 10</div>
-        <div class="ach-desc">Maintaining a strong academic record in Computer Science Engineering at ATME College of Engineering through 4 semesters.</div>
+        <div class="ach-title">CGPA 8.22 / 10</div>
+        <div class="ach-desc">Maintaining a strong academic record in Computer Science Engineering at ATME College of Engineering through 6 semesters.</div>
       </div>
     </div>
   </div>
@@ -458,7 +540,7 @@
       <div class="edu-card">
         <div class="edu-degree">B.E. Computer Science Engineering</div>
         <div class="edu-school">ATME College of Engineering, Mysore</div>
-        <div class="edu-meta">2023 – 2027 · CGPA: 8.18 / 10 (till 4th semester)</div>
+        <div class="edu-meta">2023 – 2027 · CGPA: 8.22 / 10 (till 6th semester)</div>
       </div>
     </div>
     <div class="edu-block reveal">
@@ -527,6 +609,69 @@
     });
   }, { threshold: 0.1 });
   revealEls.forEach(el => observer.observe(el));
+</script>
+
+<!-- Tech Orbit — a small live React component, loaded via CDN with no build step -->
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+<script type="text/babel" data-presets="react">
+  const { useState, useEffect, useRef } = React;
+
+  const NODES = [
+    { label: 'Python',   radius: 220, speed: 0.000035, offset: 0.0 },
+    { label: 'FastAPI',  radius: 220, speed: 0.000035, offset: 1.05 },
+    { label: 'React',    radius: 220, speed: 0.000035, offset: 2.1 },
+    { label: 'PyTorch',  radius: 220, speed: 0.000035, offset: 3.15 },
+    { label: 'LLMs',     radius: 220, speed: 0.000035, offset: 4.2 },
+    { label: 'Docker',   radius: 220, speed: 0.000035, offset: 5.25 },
+  ];
+
+  function TechOrbit() {
+    const [angle, setAngle] = useState(0);
+    const [hovered, setHovered] = useState(null);
+    const rafRef = useRef(null);
+
+    useEffect(() => {
+      const tick = (t) => {
+        setAngle(t);
+        rafRef.current = requestAnimationFrame(tick);
+      };
+      rafRef.current = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(rafRef.current);
+    }, []);
+
+    return (
+      <div className="orbit-wrap">
+        <div className="orbit-ring" style={{ width: 440, height: 240, top: '50%', left: '50%', transform: 'translate(-50%,-50%)' }}></div>
+        <div className="orbit-core"><span>AI / ML</span></div>
+        {NODES.map((n) => {
+          const isHovered = hovered === n.label;
+          const theta = n.offset + angle * n.speed;
+          const x = Math.cos(theta) * (n.radius);
+          const y = Math.sin(theta) * (n.radius * 0.52);
+          return (
+            <div
+              key={n.label}
+              className={'orbit-node' + (isHovered ? ' active' : '')}
+              style={{
+                transform: `translate(${x}px, ${y}px) ${isHovered ? 'scale(1.08)' : 'scale(1)'}`,
+              }}
+              onMouseEnter={() => setHovered(n.label)}
+              onMouseLeave={() => setHovered(null)}
+            >
+              {n.label}
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
+  const orbitRoot = document.getElementById('orbit-root');
+  if (orbitRoot) {
+    ReactDOM.createRoot(orbitRoot).render(<TechOrbit />);
+  }
 </script>
 </body>
 </html>
